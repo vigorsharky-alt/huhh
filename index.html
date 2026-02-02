@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        :root {
+            --pink: #ffb7c5;
+            --dark-pink: #ff4d6d;
+            --white: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--pink);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        h1 {
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .no-btn {
+            background-color: #ccc;
+            color: #333;
+        }
+
+        .gift-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gift {
+            background: #ff8fa3;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .letter {
+            background: #fff9e6;
+            padding: 20px;
+            border: 1px solid #ddd;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <img src="https://i.pinimg.com/originals/3b/c1/b3/3bc1b332b4ee61b1f091419f51d911d9.gif"
+            <h1>Hey there, <br>Will you be my Valentine?</h1>
+            <div class="btn-group">
+                <button class="yes-btn" onclick="nextScreen(2)">YES OF COURSE</button>
+                <button class="no-btn" onmouseover="moveButton(this)">NO THANK YOU</button>
+            </div>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h1>Yay, you said yes!</h1>
+            <p>I made all these for you babe:</p>
+            <div class="gift-box">
+                <div class="gift" onclick="nextScreen(3)">Gift 1 (Flowers)</div>
+                <div class="gift" onclick="nextScreen(4)">Gift 2 (Letter)</div>
+                <div class="gift" onclick="nextScreen(5)">Gift 3 (Prashvi!)</div>
+            </div>
+        </div>
+
+        <div id="screen3" class="screen">
+            <h2>Your Rose Bouquet</h2>
+            <img src="https://i.pinimg.com/736x/b5/52/e3/b552e37d4864108a86d9096630f6fa4d.jpg"
+                width="200">
+            <p>"But mera Phool toh tum ho....
+                You are the best part of my life."</p>
+            <button class="no-btn" onclick="nextScreen(2)">Back</button>
+        </div>
+
+        <div id="screen4" class="screen">
+            <h2>Words from my Heart</h2>
+            <div class="letter">
+                To the love of my life,<br><br>
+                You make my life so meaningful and I am so lucky to have you.
+                I love you wholeheartedly and I can't wait to continue loving you for the rest of my life. 
+                Iss Valentine’s Day… sirf meri nahi, meri Valentine banegi kya?”<br><br>
+                Always, Forever ❤️
+            </div>
+            <button class="no-btn" onclick="nextScreen(2)" style="margin-top:15px">Back</button>
+        </div>
+
+        <div id="screen5" class="screen">
+            <h2>You and You</h2>
+            <p>The Best Moment with you:</p>
+            <img src="my.jpeg"
+                width="100">
+            <br>Every moment with you feels like a Second Home...
+            LOVE YOU ALWAYS!<br>
+            <br>
+            <button class="yes-btn" onclick="location.reload()">Restart</button>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(screenNum) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            // Show the target screen
+            document.getElementById('screen' + screenNum).classList.add('active');
+        }
+
+        // Fun interaction: Make the "No" button run away!
+        function moveButton(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = "fixed";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+    </script>
+</body>
+
+</html>
